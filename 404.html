@@ -3,6 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://onxdtjqsaqpoxtnqudzf.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Página não encontrada | Rentable</title>
     <meta name="description" content="Página não encontrada." />
     <meta name="robots" content="noindex" />
@@ -18,22 +20,7 @@
     <meta property="og:url" content="https://rentable.com.br/404.html" />
     <meta property="og:image" content="https://rentable.com.br/assets/og.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script>
-      // Antes de pintar: com "reduzir movimento" não há animação; a abertura aparece uma vez por visita, só no início.
-      (function (d, home) {
-        var h = d.documentElement;
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var seen = false;
-        try {
-          seen = sessionStorage.getItem('rentable.abertura') === '1';
-        } catch (e) {}
-        h.className += reduce ? ' reduce' : ' motion';
-        if (reduce || seen || !home) h.className += ' no-intro';
-        setTimeout(function () {
-          if (!window.__rentableReady) h.className = h.className.replace(' motion', ' reduce');
-        }, 4000);
-      })(document, false);
-    </script>
+    <script src="/js/boot.js"></script>
     <link
       rel="preload"
       href="/assets/fontes/bakbak-one-latin.woff2"
